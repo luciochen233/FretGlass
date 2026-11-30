@@ -5,6 +5,8 @@
 <dict>
   <key>CFBundleExecutable</key>
   <string>TrackpadStrings</string>
+  <key>CFBundleIconFile</key>
+  <string>lucio-app-icon</string>
   <key>CFBundleIdentifier</key>
   <string>com.lucio.trackpadstrings</string>
   <key>CFBundleName</key>

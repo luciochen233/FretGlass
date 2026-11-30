@@ -31,7 +31,8 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
         window.title = "Trackpad Strings"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
-        window.backgroundColor = NSColor(srgbRed: 0.028, green: 0.036, blue: 0.064, alpha: 1)
+        window.appearance = NSAppearance(named: .darkAqua)
+        window.backgroundColor = LucioTheme.background
         window.minSize = NSSize(width: 700, height: 460)
         window.collectionBehavior = [.fullScreenPrimary]
         window.contentView = instrument

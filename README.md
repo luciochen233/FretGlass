@@ -25,3 +25,7 @@ Columns map left to right to C, D, E, F, G, A, and B. The back of the trackpad i
 A light touch starts the string quietly. On Force Touch hardware, physically click and vary your pressure to bring up the volume of every note. The **Force** meter shows the shared normalized AppKit pressure. The quiet baseline lets touch and keyboard notes sound before AppKit reports pressure.
 
 Use `./test.sh` to check the grid, polyphonic pitches, pressure-to-volume mapping, and envelopes.
+
+## Brand assets
+
+The interface follows LucioIP 2.1.0. The bundled monogram, shaft, and app icon are exports from the LucioIP brand kit. Bricolage Grotesque, IBM Plex Sans, and IBM Plex Mono ship with their Open Font Licenses.

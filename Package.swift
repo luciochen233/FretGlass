@@ -5,7 +5,7 @@ let package = Package(
     name: "TrackpadStrings",
     platforms: [.macOS(.v15)],
     targets: [
-        .executableTarget(name: "TrackpadStrings"),
+        .executableTarget(name: "TrackpadStrings", resources: [.copy("Brand")]),
         .testTarget(name: "TrackpadStringsTests", dependencies: ["TrackpadStrings"])
     ]
 )
