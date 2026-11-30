@@ -65,6 +65,20 @@ final class StringRenderer: @unchecked Sendable {
         }
     }
 
+    func makeSource(format: AVAudioFormat) -> AVAudioSourceNode {
+        AVAudioSourceNode(format: format) { @Sendable [self] _, _, frameCount, audioBufferList in
+            let buffers = UnsafeMutableAudioBufferListPointer(audioBufferList)
+            guard buffers.count == 2,
+                  let left = buffers[0].mData?.assumingMemoryBound(to: Float.self),
+                  let right = buffers[1].mData?.assumingMemoryBound(to: Float.self) else {
+                return kAudio_ParamError
+            }
+
+            render(left: left, right: right, frames: Int(frameCount))
+            return noErr
+        }
+    }
+
     func render(left: UnsafeMutablePointer<Float>, right: UnsafeMutablePointer<Float>, frames: Int) {
         for index in 0..<frames {
             left[index] = 0
@@ -160,17 +174,7 @@ final class StringSynth {
         self.renderer = renderer
 
         let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 2)!
-        let source = AVAudioSourceNode(format: format) { _, _, frameCount, audioBufferList in
-            let buffers = UnsafeMutableAudioBufferListPointer(audioBufferList)
-            guard buffers.count == 2,
-                  let left = buffers[0].mData?.assumingMemoryBound(to: Float.self),
-                  let right = buffers[1].mData?.assumingMemoryBound(to: Float.self) else {
-                return kAudio_ParamError
-            }
-
-            renderer.render(left: left, right: right, frames: Int(frameCount))
-            return noErr
-        }
+        let source = renderer.makeSource(format: format)
         engine.attach(source)
         engine.connect(source, to: engine.mainMixerNode, format: format)
     }

@@ -24,4 +24,4 @@ Columns map left to right to C, D, E, F, G, A, and B. The back of the trackpad i
 
 A light touch starts the string quietly. On Force Touch hardware, physically click and vary your pressure to bring up the volume of every note. The **Force** meter shows the shared normalized AppKit pressure. The quiet baseline lets touch and keyboard notes sound before AppKit reports pressure.
 
-Use `swift test` to check the grid, polyphonic pitches, pressure-to-volume mapping, and envelopes.
+Use `./test.sh` to check the grid, polyphonic pitches, pressure-to-volume mapping, and envelopes.
