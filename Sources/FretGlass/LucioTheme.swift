@@ -34,7 +34,7 @@ enum LucioTheme {
 
     private static let resources: Bundle = {
         // Launch Services uses the app's Resources folder. SwiftPM's product also runs directly.
-        if let url = Bundle.main.url(forResource: "TrackpadStrings_TrackpadStrings", withExtension: "bundle"),
+        if let url = Bundle.main.url(forResource: "FretGlass_FretGlass", withExtension: "bundle"),
            let bundle = Bundle(url: url) {
             return bundle
         }

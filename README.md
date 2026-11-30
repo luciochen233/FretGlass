@@ -1,6 +1,6 @@
-# Trackpad Strings
+# FretGlass
 
-Trackpad Strings turns a Mac trackpad into a fullscreen, polyphonic plucked-string instrument. Each finger gets a position marker and a voice. Slide into another tile to change notes, or hold several touches to play a chord.
+FretGlass turns a Mac trackpad into a fullscreen, polyphonic plucked-string instrument. Each finger gets a position marker and a voice. Slide into another tile to change notes, or hold several touches to play a chord.
 
 ## Run
 
@@ -10,7 +10,7 @@ On macOS 15 or later with Swift 6, open Terminal in the repository and run:
 ./run.sh
 ```
 
-The script builds and launches `Trackpad Strings.app` from `.build`. It uses AppKit, Core Graphics, and AVFoundation with no external dependencies. Press Esc to leave full screen, Control–Command–F to reenter, or Command–Q to quit.
+The script builds and launches `FretGlass.app` from `.build`. It uses AppKit, Core Graphics, and AVFoundation with no external dependencies. Press Esc to leave full screen, Control–Command–F to reenter, or Command–Q to quit.
 
 While the app is active in full screen, it hides and locks the shared pointer. Leaving full screen or switching apps restores the pointer to where it was before capture. Returning to the fullscreen app locks it again.
 

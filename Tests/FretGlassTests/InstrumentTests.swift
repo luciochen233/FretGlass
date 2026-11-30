@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import TrackpadStrings
+@testable import FretGlass
 
 private let sampleRate: Float = 48_000
 

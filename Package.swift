@@ -2,10 +2,10 @@
 import PackageDescription
 
 let package = Package(
-    name: "TrackpadStrings",
+    name: "FretGlass",
     platforms: [.macOS(.v15)],
     targets: [
-        .executableTarget(name: "TrackpadStrings", resources: [.copy("Brand")]),
-        .testTarget(name: "TrackpadStringsTests", dependencies: ["TrackpadStrings"])
+        .executableTarget(name: "FretGlass", resources: [.copy("Brand")]),
+        .testTarget(name: "FretGlassTests", dependencies: ["FretGlass"])
     ]
 )

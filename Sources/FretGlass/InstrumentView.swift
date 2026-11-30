@@ -25,7 +25,7 @@ final class InstrumentView: NSView {
         allowedTouchTypes = [.indirect]
         wantsRestingTouches = true
         pressureConfiguration = NSPressureConfiguration(pressureBehavior: .primaryGeneric)
-        setAccessibilityLabel("Trackpad Strings instrument")
+        setAccessibilityLabel("FretGlass instrument")
         setAccessibilityHelp("Touch the trackpad or use the letter keys shown on the notes. Press the trackpad to raise the volume.")
         configurationObserver = NotificationCenter.default.addObserver(
             forName: .AVAudioEngineConfigurationChange, object: nil, queue: .main
@@ -210,7 +210,7 @@ final class InstrumentView: NSView {
         let titleX = left + markSize + (compact ? 12 : 16)
         let markRect = CGRect(x: left, y: titleY - markSize / 2, width: markSize, height: markSize)
         LucioTheme.mark?.draw(in: markRect)
-        label("Trackpad Strings", x: titleX, y: titleY, size: compact ? 34 : 48, face: .display,
+        label("FretGlass", x: titleX, y: titleY, size: compact ? 34 : 48, face: .display,
               color: LucioTheme.text, tracking: compact ? -0.5 : -0.96)
         label("Touch to pluck. Press for volume.", x: titleX, y: ruleY + (compact ? 17 : 26),
               size: compact ? 14 : 17, face: .body, color: LucioTheme.muted)
