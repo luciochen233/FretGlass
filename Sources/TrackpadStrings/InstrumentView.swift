@@ -57,7 +57,7 @@ final class InstrumentView: NSView {
 
     override func keyDown(with event: NSEvent) {
         if event.keyCode == 53, window?.styleMask.contains(.fullScreen) == true {
-            window?.toggleFullScreen(nil)
+            if !event.isARepeat { window?.toggleFullScreen(nil) }
             return
         }
         guard event.modifierFlags.intersection([.command, .control, .option]).isEmpty,

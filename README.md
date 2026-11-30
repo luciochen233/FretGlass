@@ -10,7 +10,9 @@ On macOS 15 or later with Swift 6, open Terminal in the repository and run:
 ./run.sh
 ```
 
-The script builds and launches `Trackpad Strings.app` from `.build`. It uses AppKit and AVFoundation with no external dependencies. Press Esc to leave full screen, Control–Command–F to reenter, or Command–Q to quit.
+The script builds and launches `Trackpad Strings.app` from `.build`. It uses AppKit, Core Graphics, and AVFoundation with no external dependencies. Press Esc to leave full screen, Control–Command–F to reenter, or Command–Q to quit.
+
+While the app is active in full screen, it hides and locks the shared pointer. Leaving full screen or switching apps restores the pointer to where it was before capture. Returning to the fullscreen app locks it again.
 
 ## Play
 

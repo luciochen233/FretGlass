@@ -16,6 +16,8 @@ struct TrackpadStringsApp {
 private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var window: NSWindow?
     private var instrument: InstrumentView?
+    private let cursor = FullscreenCursor()
+    private var fullscreenReady = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         installMenu()
@@ -50,12 +52,51 @@ private final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelega
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 
+    func applicationDidBecomeActive(_ notification: Notification) { captureCursorIfReady() }
+    func applicationWillResignActive(_ notification: Notification) { cursor.release() }
     func applicationDidResignActive(_ notification: Notification) { instrument?.releaseInput() }
-    func windowDidResignKey(_ notification: Notification) { instrument?.releaseInput() }
-    func windowWillClose(_ notification: Notification) { instrument?.releaseInput() }
+    func applicationWillTerminate(_ notification: Notification) { cursor.release() }
 
-    func windowDidEnterFullScreen(_ notification: Notification) { instrument?.needsDisplay = true }
+    func windowDidBecomeKey(_ notification: Notification) { captureCursorIfReady() }
+
+    func windowDidResignKey(_ notification: Notification) {
+        cursor.release()
+        instrument?.releaseInput()
+    }
+
+    func windowDidChangeScreen(_ notification: Notification) {
+        cursor.release()
+        captureCursorIfReady()
+    }
+
+    func windowWillClose(_ notification: Notification) {
+        fullscreenReady = false
+        cursor.release()
+        instrument?.releaseInput()
+    }
+
+    func windowDidEnterFullScreen(_ notification: Notification) {
+        fullscreenReady = true
+        captureCursorIfReady()
+        instrument?.needsDisplay = true
+    }
+
+    func windowWillExitFullScreen(_ notification: Notification) {
+        fullscreenReady = false
+        cursor.release()
+    }
+
     func windowDidExitFullScreen(_ notification: Notification) { instrument?.needsDisplay = true }
+
+    func windowDidFailToExitFullScreen(_ window: NSWindow) {
+        fullscreenReady = window.styleMask.contains(.fullScreen)
+        captureCursorIfReady()
+    }
+
+    private func captureCursorIfReady() {
+        guard fullscreenReady, NSApp.isActive, let window, window.isKeyWindow, let screen = window.screen else { return }
+        cursor.acquire(on: screen)
+    }
 
     private func installMenu() {
         let menu = NSMenu()
